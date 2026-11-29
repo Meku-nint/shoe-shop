@@ -10,7 +10,7 @@ import { Bell } from 'lucide-react';
 
 const links = [
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/dashboard/inventory', label: 'Inventory' },
+  { href: '/dashboard/inventory', label: 'Store' },
   { href: '/dashboard/cashiers', label: 'Cashiers' },
   { href: '/dashboard/alerts', label: 'Stock alerts' },
 ];

@@ -57,7 +57,7 @@ export default function InventoryPage() {
   function loadInventory() {
     api.get('/inventory')
       .then(({ data }) => setRows(data))
-      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load inventory'));
+      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load store stock'));
   }
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function InventoryPage() {
         setStores(storesResponse.data);
         if (storesResponse.data.length) setForm((current) => ({ ...current, storeId: String(storesResponse.data[0].id) }));
       })
-      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load inventory'));
+      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load store stock'));
   }, []);
 
   async function createShoe(event) {
@@ -150,7 +150,7 @@ export default function InventoryPage() {
   }
 
   return <main className="space-y-6">
-    <Card title="Inventory actions">
+    <Card title="Store actions">
       <div className="flex flex-wrap gap-3">
         <Button
           type="button"
@@ -189,7 +189,7 @@ export default function InventoryPage() {
       </form>
       <div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="whitespace-nowrap p-2">{t('Store')}</th><th className="whitespace-nowrap p-2">{t('Alert threshold')}</th><th className="whitespace-nowrap p-2">{t('Action')}</th></tr></thead><tbody>{stores.map((store) => <tr className="border-b" key={store.id}><td className="whitespace-nowrap p-2">{editingStore?.id === store.id ? <input className="rounded border p-1" value={editingStore.name} onChange={(event) => setEditingStore({ ...editingStore, name: event.target.value })} /> : store.name}</td><td className="whitespace-nowrap p-2">{editingStore?.id === store.id ? <input className="w-24 rounded border p-1" min="0" type="number" value={editingStore.low_stock_threshold} onChange={(event) => setEditingStore({ ...editingStore, low_stock_threshold: event.target.value })} /> : store.low_stock_threshold}</td><td className="whitespace-nowrap p-2">{editingStore?.id === store.id ? <div className="flex gap-2"><button className="text-blue-700 underline" type="button" onClick={saveStore}>{t('Save')}</button><button className="text-slate-600 underline" type="button" onClick={() => setEditingStore(null)}>{t('Cancel')}</button></div> : <button className="text-blue-700 underline" type="button" onClick={() => setEditingStore({ ...store })}>{t('Edit')}</button>}</td></tr>)}</tbody></table></div>
     </Card>}
-    <Card title="Inventory across stores">
+    <Card title="Stock across stores">
       <label className="mb-3 flex w-fit items-center gap-2 text-sm font-medium text-slate-700">
         {t('Sort shoes in store')}
         <select
@@ -224,7 +224,7 @@ export default function InventoryPage() {
             </tr>
             {isExpanded && <tr className="border-b bg-slate-50">
               <td colSpan="3" className="p-3">
-                {!store.products.length ? <p className="p-2 text-sm text-slate-500">{t('No inventory')}</p> : <div className="overflow-auto">
+                {!store.products.length ? <p className="p-2 text-sm text-slate-500">{t('No shoes in this store')}</p> : <div className="overflow-auto">
                   <table className="w-full text-left text-xs">
                     <thead><tr className="text-slate-500"><th className="whitespace-nowrap p-2">{t('Shoe')}</th><th className="whitespace-nowrap p-2">{t('Size')}</th><th className="whitespace-nowrap p-2">{t('Color')}</th><th className="whitespace-nowrap p-2">{t('Cost price')}</th><th className="whitespace-nowrap p-2">{t('Selling price')}</th><th className="whitespace-nowrap p-2">{t('Pairs')}</th><th className="whitespace-nowrap p-2">{t('Action')}</th></tr></thead>
                     <tbody>{sortInventoryRows(store.products, sortOrder).map((product) => <tr className="border-t border-slate-200" key={product.product_id}>

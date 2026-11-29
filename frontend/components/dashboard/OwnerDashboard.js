@@ -169,11 +169,11 @@ export default function OwnerDashboard({ alertsOnly = false }) {
             )}
           </Card>
 
-          {/* ── Inventory by store ── */}
+          {/* ── Stock by store ── */}
           <Card
             title={
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span>{t('Inventory by store')}</span>
+                <span>{t('Stock by store')}</span>
                 <label className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.1em] text-slate-400">
                   {t('Store')}
                   <select
@@ -224,7 +224,7 @@ export default function OwnerDashboard({ alertsOnly = false }) {
                       </div>
                     ) : (
                       <p className="px-3.5 py-3 text-[12.5px] text-slate-400">
-                        {t('No inventory')}
+                        {t('No shoes in this store')}
                       </p>
                     )}
                   </div>

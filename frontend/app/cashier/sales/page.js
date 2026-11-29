@@ -26,7 +26,7 @@ export default function SalesPage() {
       .then(({ data }) => {
         setProducts(data);
       })
-      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load inventory'));
+      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load store stock'));
   }, []);
   async function submit(event) {
     event.preventDefault();
@@ -44,7 +44,7 @@ export default function SalesPage() {
         const { data } = await api.get('/inventory');
         setProducts(data);
       } catch (refreshError) {
-        setMessage(refreshError.response?.data?.error || 'Sale recorded, but inventory could not be refreshed');
+        setMessage(refreshError.response?.data?.error || 'Sale recorded, but store stock could not be refreshed');
       }
     } catch (error) {
       setErrorMessage(error.response?.data?.error || 'Unable to record sale');

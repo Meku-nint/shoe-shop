@@ -21,7 +21,7 @@ export default function CashierInventoryPage() {
   function loadInventory() {
     api.get('/inventory')
       .then(({ data }) => setInventory(data))
-      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load your inventory'));
+      .catch((error) => setMessage(error.response?.data?.error || 'Unable to load your store stock'));
   }
 
   useEffect(() => { loadInventory(); }, []);
@@ -53,7 +53,7 @@ export default function CashierInventoryPage() {
       setForm(emptyForm);
       setMessage(existingProduct
         ? 'Stock added to the existing shoe. Its current prices were kept.'
-        : 'New shoe added to your store inventory.');
+        : 'Stock added for the new shoe in your store.');
       loadInventory();
     } catch (error) {
       setMessage(error.response?.data?.error || 'Unable to add shoe');
